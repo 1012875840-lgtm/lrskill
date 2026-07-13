@@ -1,0 +1,4 @@
+interface:
+  display_name: "李然电商操盘工具箱"
+  short_description: "面向国内电商老板和负责人的经营诊断、团队设计与行动工具箱"
+  default_prompt: "Use $lrs to choose the right e-commerce diagnosis workflow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商团队接手诊断"
+  short_description: "用十二步模型诊断电商团队现状、关键问题、优先级和后续行动路径"
+  default_prompt: "Use $lrs-zhenduan to diagnose my e-commerce team and produce an action plan."
