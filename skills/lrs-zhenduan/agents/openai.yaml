@@ -1,4 +1,4 @@
 interface:
   display_name: "电商团队十二项诊断"
-  short_description: "进行单项、组合或全面诊断，并可生成可打印的老板沟通表"
-  default_prompt: "使用 $lrs-zhenduan 帮我选择诊断项目，并询问我是在线回答还是生成 Markdown 沟通表。"
+  short_description: "进行单项、组合或全面诊断，并生成可打印的HTML沟通表或报告"
+  default_prompt: "使用 $lrs-zhenduan 帮我选择诊断项目，并询问我是在线回答还是生成 HTML 沟通表。"

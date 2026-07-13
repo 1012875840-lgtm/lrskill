@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商经营诊断沟通表</title>
+  <style>
+    :root { --ink:#172033; --muted:#64748b; --line:#dbe3ee; --soft:#f5f7fb; --brand:#155eef; --warn:#fff7e6; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f7; color:var(--ink); font:14px/1.65 "Microsoft YaHei","PingFang SC",Arial,sans-serif; }
+    .toolbar { position:sticky; top:0; z-index:5; display:flex; justify-content:flex-end; gap:10px; padding:12px 20px; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); }
+    button { border:0; border-radius:8px; padding:10px 16px; color:#fff; background:var(--brand); cursor:pointer; font-weight:700; }
+    .page { width:min(210mm,calc(100% - 24px)); min-height:297mm; margin:20px auto; padding:16mm; background:#fff; box-shadow:0 10px 35px rgba(15,23,42,.10); }
+    h1 { margin:0 0 6px; font-size:28px; }
+    h2 { margin:28px 0 12px; padding-bottom:7px; border-bottom:2px solid var(--ink); font-size:19px; }
+    h3 { margin:22px 0 10px; font-size:16px; }
+    .sub { color:var(--muted); }
+    .notice { margin:18px 0; padding:12px 14px; border-left:4px solid #f59e0b; background:var(--warn); }
+    table { width:100%; border-collapse:collapse; margin:10px 0 18px; }
+    th,td { border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); }
+    input,textarea { width:100%; border:1px solid #cbd5e1; border-radius:6px; padding:7px; font:inherit; background:#fff; }
+    textarea { min-height:58px; resize:vertical; }
+    .question { margin:12px 0; padding:12px; border:1px solid var(--line); border-radius:9px; break-inside:avoid; }
+    .question-title { margin-bottom:9px; font-weight:700; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .field label { display:block; margin-bottom:4px; color:var(--muted); font-size:12px; font-weight:700; }
+    .checkline { margin-top:9px; color:var(--muted); }
+    .footer { margin-top:30px; color:var(--muted); font-size:12px; }
+    @page { size:A4; margin:12mm; }
+    @media print {
+      body { background:#fff; }
+      .toolbar { display:none; }
+      .page { width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; }
+      input,textarea { border-color:#94a3b8; }
+      h2 { break-after:avoid; }
+    }
+    @media (max-width:700px) { .page { padding:24px 18px; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><button type="button" onclick="window.print()">打印／另存PDF</button></div>
+  <main class="page">
+    <header>
+      <h1>电商经营诊断沟通表</h1>
+      <div class="sub">用于老板、操盘手或运营负责人分别填写，并在会议中确认事实与分歧。</div>
+    </header>
+
+    <div class="notice">本表是诊断输入，不是最终诊断结论。双方不要互相代答；不确定的信息请填写“待确认”。敏感经营信息由使用者自行保管。</div>
+
+    <h2>一、基本信息</h2>
+    <table>
+      <tr><th>公司名称</th><td><input aria-label="公司名称"></td><th>填写日期</th><td><input aria-label="填写日期"></td></tr>
+      <tr><th>主营产品</th><td><input aria-label="主营产品"></td><th>主要渠道</th><td><input aria-label="主要渠道"></td></tr>
+      <tr><th>团队人数</th><td><input aria-label="团队人数"></td><th>填写人及角色</th><td><input aria-label="填写人及角色"></td></tr>
+      <tr><th>诊断范围</th><td colspan="3"><input aria-label="诊断范围"></td></tr>
+    </table>
+
+    <h2>二、诊断问题</h2>
+    <!-- 由 Agent 按用户选择的单项、组合或全面范围插入诊断分组与问题。每题使用以下结构。 -->
+    <section class="question">
+      <div class="question-title">示例问题：请在生成文件时替换为实际诊断问题</div>
+      <div class="grid">
+        <div class="field"><label>老板回答</label><textarea></textarea></div>
+        <div class="field"><label>负责人观察</label><textarea></textarea></div>
+        <div class="field"><label>证据或数据</label><textarea></textarea></div>
+        <div class="field"><label>会议最终记录</label><textarea></textarea></div>
+      </div>
+      <div class="checkline">会议确认：□ 一致　□ 存在分歧　□ 待补充</div>
+    </section>
+
+    <h2>三、分歧事项</h2>
+    <table>
+      <thead><tr><th>诊断项目</th><th>老板观点</th><th>负责人观点</th><th>验证证据</th><th>最终共识</th></tr></thead>
+      <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr></tbody>
+    </table>
+
+    <h2>四、已确认事实与待补充材料</h2>
+    <div class="grid">
+      <div class="field"><label>已确认事实</label><textarea></textarea></div>
+      <div class="field"><label>待补充材料</label><textarea></textarea></div>
+    </div>
+
+    <h2>五、会议决定</h2>
+    <table>
+      <thead><tr><th>事项</th><th>最终决定</th><th>责任人</th><th>完成时间</th></tr></thead>
+      <tbody><tr><td>&nbsp;</td><td></td><td></td><td></td></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></tbody>
+    </table>
+
+    <div class="footer">填写完成后，将本HTML文件或打印结果交给支持 lrs-zhenduan 的 Agent。Agent应区分已确认事实、双方观点和待验证信息，不把单方判断当成公司共识。</div>
+  </main>
+</body>
+</html>

@@ -23,7 +23,8 @@ description: 李然电商操盘工具箱主入口，面向国内电商老板、�
 | --- | --- |
 | 刚接手团队、问题很多、不知道先做什么 | `lrs-zhenduan` |
 | 老板、预算、岗位、流程、渠道等多个问题交织 | `lrs-zhenduan` |
-| 希望生成团队问题清单、优先级、7/30/90天行动 | `lrs-zhenduan` |
+| 希望诊断单项或2—3个具体经营环节 | `lrs-zhenduan`，只输出当前范围结论 |
+| 已完成十二项诊断，希望生成综合优先级和7/30/90天行动 | `lrs-zhenduan` |
 
 调用 `lrs-zhenduan` 时使用当前宿主支持的 Skill 调用方式。宿主支持斜杠命令时，可以使用 `/lrs-zhenduan`；作为 Claude Code 插件安装时，使用 `/lrskill:lrs-zhenduan`。不要依赖单一宿主专属的调用符号。
 

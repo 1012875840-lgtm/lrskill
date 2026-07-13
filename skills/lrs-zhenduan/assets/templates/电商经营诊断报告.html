@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商经营诊断报告</title>
+  <style>
+    :root { --ink:#172033; --muted:#64748b; --line:#dbe3ee; --soft:#f5f7fb; --brand:#155eef; --good:#087f5b; --warn:#b45309; --risk:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f7; color:var(--ink); font:14px/1.7 "Microsoft YaHei","PingFang SC",Arial,sans-serif; }
+    .toolbar { position:sticky; top:0; z-index:5; display:flex; justify-content:flex-end; padding:12px 20px; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); }
+    button { border:0; border-radius:8px; padding:10px 16px; color:#fff; background:var(--brand); cursor:pointer; font-weight:700; }
+    .page { width:min(210mm,calc(100% - 24px)); min-height:297mm; margin:20px auto; padding:16mm; background:#fff; box-shadow:0 10px 35px rgba(15,23,42,.10); }
+    h1 { margin:0 0 5px; font-size:28px; }
+    h2 { margin:28px 0 12px; padding-bottom:7px; border-bottom:2px solid var(--ink); font-size:19px; }
+    h3 { margin:20px 0 8px; font-size:16px; }
+    p,ul,ol { margin:8px 0; }
+    .sub,.muted { color:var(--muted); }
+    .summary { margin:20px 0; padding:18px; border-radius:10px; background:#edf4ff; border:1px solid #bfd3ff; font-size:16px; font-weight:700; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+    .tag { padding:4px 9px; border-radius:999px; background:var(--soft); color:var(--muted); font-size:12px; font-weight:700; }
+    .tag.confirmed { color:var(--good); background:#e9f8f2; }
+    .tag.preliminary { color:var(--warn); background:#fff6e8; }
+    .tag.pending { color:var(--risk); background:#fff0ee; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 18px; }
+    th,td { border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top; }
+    th { background:var(--soft); }
+    .card { margin:12px 0; padding:14px 16px; border:1px solid var(--line); border-radius:9px; break-inside:avoid; }
+    .risk { border-left:4px solid var(--risk); }
+    .note { border-left:4px solid var(--brand); }
+    .footer { margin-top:30px; color:var(--muted); font-size:12px; }
+    @page { size:A4; margin:12mm; }
+    @media print { body { background:#fff; } .toolbar { display:none; } .page { width:auto; min-height:auto; margin:0; padding:0; box-shadow:none; } h2 { break-after:avoid; } }
+    @media (max-width:700px) { .page { padding:24px 18px; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar"><button type="button" onclick="window.print()">打印／另存PDF</button></div>
+  <main class="page">
+    <header>
+      <h1>电商经营诊断报告</h1>
+      <div class="sub">公司：待填写　｜　诊断日期：待填写　｜　诊断范围：待填写</div>
+    </header>
+
+    <div class="tags"><span class="tag confirmed">已确认</span><span class="tag preliminary">初步判断</span><span class="tag pending">待补充</span></div>
+    <div class="summary">一句话判断：由 Agent 根据已完成的诊断范围填写。</div>
+
+    <h2>一、已确认事实</h2>
+    <ol><li>由 Agent 插入事实。</li></ol>
+
+    <h2>二、诊断概览</h2>
+    <table><thead><tr><th>诊断项目</th><th>状态</th><th>证据</th><th>判断</th></tr></thead><tbody><tr><td>待填写</td><td>待填写</td><td>待填写</td><td>待填写</td></tr></tbody></table>
+
+    <h2>三、关键问题</h2>
+    <div class="card"><strong>问题1</strong><p>由 Agent 插入诊断判断、证据和影响。</p></div>
+
+    <h2>四、暂时不要做</h2>
+    <ul><li>由 Agent 插入当前范围内不建议立即采取的动作。</li></ul>
+
+    <!-- 单项或组合诊断使用“后续方向”，不得生成综合7/30/90天计划。 -->
+    <section id="partial-next">
+      <h2>五、后续方向</h2>
+      <ol><li>最多两个后续诊断或专项方向。</li></ol>
+    </section>
+
+    <!-- 只有十二项全部完成且关键证据齐全时，才用以下区块替换“后续方向”。 -->
+    <section id="full-plan" hidden>
+      <h2>五、7／30／90天行动</h2>
+      <div class="card"><strong>7天</strong><p>待填写</p></div>
+      <div class="card"><strong>30天</strong><p>待填写</p></div>
+      <div class="card"><strong>90天</strong><p>待填写</p></div>
+    </section>
+
+    <h2>六、待补充资料</h2>
+    <ul><li>待填写</li></ul>
+
+    <h2>七、风险与人工确认</h2>
+    <div class="card risk">由 Agent 插入需要老板、负责人、财务、人事或法务人工确认的事项。</div>
+
+    <div class="footer">本报告基于使用者提供的信息生成。未经验证的信息不得标记为已确认；局部诊断不得替代十二项全面诊断和最终经营决策。</div>
+  </main>
+</body>
+</html>
