@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "lrskill",
+  "displayName": "李然电商操盘工具箱",
+  "version": "0.1.1",
+  "description": "面向国内电商老板、操盘手和运营负责人的经营与团队诊断 Agent Skills。",
+  "author": {
+    "name": "李然",
+    "email": "1012875840@qq.com",
+    "url": "https://github.com/1012875840-lgtm"
+  },
+  "homepage": "https://github.com/1012875840-lgtm/lrskill",
+  "repository": "https://github.com/1012875840-lgtm/lrskill",
+  "keywords": ["ecommerce", "team-diagnosis", "china-ecommerce", "ai-efficiency"],
+  "skills": "./skills/"
+}

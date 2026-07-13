@@ -26,6 +26,18 @@
 11. 数据复盘是否存在
 12. AI 提效空间
 
+## Agent 兼容性
+
+| Agent | 支持状态 | 入口 |
+| --- | --- | --- |
+| Codex | 原生支持 | `~/.codex/skills/` |
+| Claude Code | 原生支持，已提供插件市场 | `/lrskill:lrs` |
+| Hermes Agent | 原生支持 Agent Skills | `~/.hermes/skills/` |
+| 豆包 Mac App / Trae Solo | 通过通用 Agents 目录适配 | `~/.agents/skills/` |
+| Grok TUI | 需要薄桥接 | `~/.grok/skills/` |
+
+所有平台共用 `skills/` 中的同一套方法论真源。`agents/openai.yaml` 是 Codex 的界面元数据，其他 Agent 可以安全忽略。
+
 ## 安装
 
 ### 交给 Codex 安装
@@ -43,6 +55,53 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ```
 
 安装完成后，重新启动 Codex 以加载 Skill。
+
+### Claude Code
+
+在 Claude Code 中依次执行：
+
+```text
+/plugin marketplace add 1012875840-lgtm/lrskill
+/plugin install lrskill@lrskill
+```
+
+安装后的命令为：
+
+```text
+/lrskill:lrs
+/lrskill:lrs-zhenduan
+```
+
+### Hermes Agent
+
+将两个完整 Skill 目录复制到 Hermes 用户技能目录：
+
+```text
+~/.hermes/skills/lrs/
+~/.hermes/skills/lrs-zhenduan/
+```
+
+重新开始会话后，可以使用：
+
+```text
+/lrs
+/lrs-zhenduan
+```
+
+### 豆包 Mac App / Trae Solo / 通用 Agents
+
+将两个完整 Skill 目录复制或链接到：
+
+```text
+~/.agents/skills/lrs/
+~/.agents/skills/lrs-zhenduan/
+```
+
+不同客户端对通用 Agent Skills 的发现能力可能不同。安装后需要分别测试自然语言触发和显式 Skill 名称触发。
+
+### Grok TUI
+
+Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向本机真源的绝对路径。不要直接复制一个包含他人绝对路径的桥接。按照 [`adapters/grok/bridge-template.md`](adapters/grok/bridge-template.md) 在本机生成 `lrs` 和 `lrs-zhenduan` 两个桥接。
 
 ## 使用示例
 
@@ -71,16 +130,23 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ## 仓库结构
 
 ```text
-skills/
-├── lrs/
-│   ├── SKILL.md
-│   ├── agents/openai.yaml
-│   └── references/
-└── lrs-zhenduan/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    └── references/
+lrskill/
+├── .claude-plugin/
+│   ├── plugin.json
+│   └── marketplace.json
+├── adapters/
+│   └── grok/bridge-template.md
+├── skills/
+│   ├── lrs/
+│   └── lrs-zhenduan/
+├── SOURCE_OF_TRUTH.md
+├── README.md
+└── CHANGELOG.md
 ```
+
+## 维护方式
+
+长期内容只维护在 `skills/`。其他平台的安装目录和桥接文件都只是入口，不应形成另一套独立版本。详细规则见 [`SOURCE_OF_TRUTH.md`](SOURCE_OF_TRUTH.md)。
 
 ## 更新计划
 
