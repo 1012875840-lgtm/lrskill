@@ -1,4 +1,4 @@
 interface:
-  display_name: "µçÉÌÍÅ¶Ó½ÓÊÖÕï¶Ï"
-  short_description: "ÓÃÊ®¶ş²½Ä£ĞÍÕï¶ÏµçÉÌÍÅ¶ÓÏÖ×´¡¢¹Ø¼üÎÊÌâ¡¢ÓÅÏÈ¼¶ºÍºóĞøĞĞ¶¯Â·¾¶"
-  default_prompt: "Use $lrs-zhenduan to diagnose my e-commerce team and produce an action plan."
+  display_name: "ç”µå•†å›¢é˜ŸåäºŒé¡¹è¯Šæ–­"
+  short_description: "è¿›è¡Œå•é¡¹ã€ç»„åˆæˆ–å…¨é¢è¯Šæ–­ï¼Œå¹¶å¯ç”Ÿæˆå¯æ‰“å°çš„è€æ¿æ²Ÿé€šè¡¨"
+  default_prompt: "ä½¿ç”¨ $lrs-zhenduan å¸®æˆ‘é€‰æ‹©è¯Šæ–­é¡¹ç›®ï¼Œå¹¶è¯¢é—®æˆ‘æ˜¯åœ¨çº¿å›ç­”è¿˜æ˜¯ç”Ÿæˆ Markdown æ²Ÿé€šè¡¨ã€‚"

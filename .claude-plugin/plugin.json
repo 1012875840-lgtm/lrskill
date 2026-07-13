@@ -7,10 +7,10 @@
   "author": {
     "name": "李然",
     "email": "1012875840@qq.com",
-    "url": "https://github.com/1012875840-lgtm"
+    "url": "https://github.com/liranlab"
   },
-  "homepage": "https://github.com/1012875840-lgtm/lrskill",
-  "repository": "https://github.com/1012875840-lgtm/lrskill",
+  "homepage": "https://github.com/liranlab/lrskill",
+  "repository": "https://github.com/liranlab/lrskill",
   "keywords": ["ecommerce", "team-diagnosis", "china-ecommerce", "ai-efficiency"],
   "skills": "./skills/"
 }

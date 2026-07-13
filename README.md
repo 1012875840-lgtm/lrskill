@@ -45,13 +45,13 @@
 将下面这句话发给 Codex：
 
 ```text
-请从 https://github.com/1012875840-lgtm/lrskill 安装 skills/lrs 和 skills/lrs-zhenduan。
+请从 https://github.com/liranlab/lrskill 安装 skills/lrs 和 skills/lrs-zhenduan。
 ```
 
 ### 使用 Codex Skill Installer
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo 1012875840-lgtm/lrskill --path skills/lrs skills/lrs-zhenduan
+python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo liranlab/lrskill --path skills/lrs skills/lrs-zhenduan
 ```
 
 安装完成后，重新启动 Codex 以加载 Skill。
@@ -61,7 +61,7 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 在 Claude Code 中依次执行：
 
 ```text
-/plugin marketplace add 1012875840-lgtm/lrskill
+/plugin marketplace add liranlab/lrskill
 /plugin install lrskill@lrskill
 ```
 
