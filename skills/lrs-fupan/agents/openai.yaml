@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商经营复盘与回填"
+  short_description: "读取经营计划与实际结果，完成周复盘、月复盘并回填经营档案"
+  default_prompt: "使用 $lrs-fupan 读取经营计划和实际结果，完成复盘并更新经营档案。"

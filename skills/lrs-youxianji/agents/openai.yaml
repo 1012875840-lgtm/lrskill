@@ -1,0 +1,4 @@
+interface:
+  display_name: "电商经营问题优先级"
+  short_description: "读取诊断经营档案，依据证据、影响和紧迫性排出问题优先级"
+  default_prompt: "使用 $lrs-youxianji 读取经营档案，区分局部和综合优先级并说明排序依据。"

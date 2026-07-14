@@ -10,9 +10,9 @@
     {
       "name": "lrskill",
       "source": "./",
-      "description": "面向国内电商老板、操盘手和运营负责人的经营与团队诊断 Agent Skills。",
+      "description": "面向国内电商老板、操盘手和运营负责人的诊断、优先级、计划与复盘 Agent Skills。",
       "category": "business",
-      "tags": ["ecommerce", "team", "diagnosis", "china"]
+      "tags": ["ecommerce", "team", "diagnosis", "planning", "review", "china"]
     }
   ]
 }

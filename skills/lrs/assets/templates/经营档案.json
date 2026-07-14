@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "profile_id": "待填写",
+  "company": {
+    "name": "待填写",
+    "category": "待填写",
+    "main_products": [],
+    "channels": [],
+    "team_size": null,
+    "team_roles": [],
+    "current_monthly_gmv": null,
+    "current_profit_status": "pending",
+    "owner_goal": "pending"
+  },
+  "diagnosis": {
+    "overall_status": "in_progress",
+    "completed_modules": [],
+    "modules": {
+      "01": {"name": "老板经营风格", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "02": {"name": "老板真正目标", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "03": {"name": "预算结构", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "04": {"name": "现金流周期", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "05": {"name": "产品与货品结构", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "06": {"name": "渠道阶段", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "07": {"name": "团队真实能力", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "08": {"name": "组织架构是否匹配", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "09": {"name": "岗位职责是否清晰", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "10": {"name": "流程是否跑通", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "11": {"name": "数据复盘是否存在", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null},
+      "12": {"name": "AI提效空间", "status": "not_started", "confirmed_facts": [], "preliminary_judgments": [], "pending_questions": [], "risks": [], "updated_at": null}
+    }
+  },
+  "issues": [],
+  "prioritization": {
+    "scope": "partial",
+    "status": "not_started",
+    "version": 0,
+    "items": [],
+    "confirmed_by": null,
+    "confirmed_at": null
+  },
+  "plan": {
+    "status": "not_started",
+    "version": 0,
+    "source_priority_version": null,
+    "days_7": [],
+    "days_30": [],
+    "days_90": [],
+    "approved_by": null,
+    "approved_at": null
+  },
+  "reviews": [],
+  "change_log": [],
+  "created_at": null,
+  "updated_at": null
+}

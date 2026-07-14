@@ -2,7 +2,7 @@
 
 Grok TUI 的 bridge 必须在用户电脑上生成，因为 `Source of truth` 必须填写该电脑上的绝对路径。不要把本文件直接改名为 `SKILL.md` 使用。
 
-分别为 `lrs` 和 `lrs-zhenduan` 创建：
+分别为 `lrs`、`lrs-zhenduan`、`lrs-youxianji`、`lrs-jihua` 和 `lrs-fupan` 创建：
 
 ```text
 ~/.grok/skills/<skill-name>/SKILL.md
@@ -39,4 +39,3 @@ description: |
 - `description` 包含 Grok TUI 和斜杠触发词。
 - `Source of truth` 是存在的绝对路径。
 - bridge 中没有复制完整业务逻辑。
-

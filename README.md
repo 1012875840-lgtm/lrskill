@@ -9,7 +9,19 @@
 | Skill | 中文名称 | 解决的问题 |
 | --- | --- | --- |
 | `lrs` | 李然电商操盘工具箱 | 判断问题所属环节，并路由到合适的子技能 |
-| `lrs-zhenduan` | 电商团队接手诊断 | 支持单项、组合和全面诊断；十二项完成后输出综合优先级及7/30/90天行动计划 |
+| `lrs-zhenduan` | 电商团队接手诊断 | 支持单项、组合和全面诊断，形成经营事实底稿和问题候选 |
+| `lrs-youxianji` | 电商经营问题优先级 | 合并重复症状，形成局部或综合 P0/P1/P2 排序及暂时不做清单 |
+| `lrs-jihua` | 7/30/90天经营计划 | 将已确认的综合优先级转成责任到人、可验证的阶段计划 |
+| `lrs-fupan` | 电商经营复盘 | 完成周复盘、月复盘和专项复盘，并把结果回填经营档案 |
+
+五个 Skill 通过 `经营档案.json` 交接：
+
+```text
+lrs-zhenduan → lrs-youxianji → lrs-jihua → lrs-fupan
+      诊断            排序            计划          结果回填
+```
+
+`经营档案.json` 是 Agent 内部使用的事实真源；给老板、操盘手和运营负责人的诊断、优先级、计划与复盘文件均为自包含 HTML，可直接用浏览器打开、打印或另存PDF。
 
 ## 十二步诊断模型
 
@@ -45,13 +57,13 @@
 将下面这句话发给 Codex：
 
 ```text
-请从 https://github.com/liranlab/lrskill 安装 skills/lrs 和 skills/lrs-zhenduan。
+请从 https://github.com/liranlab/lrskill 安装 skills/lrs、skills/lrs-zhenduan、skills/lrs-youxianji、skills/lrs-jihua 和 skills/lrs-fupan。
 ```
 
 ### 使用 Codex Skill Installer
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo liranlab/lrskill --path skills/lrs skills/lrs-zhenduan
+python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo liranlab/lrskill --path skills/lrs skills/lrs-zhenduan skills/lrs-youxianji skills/lrs-jihua skills/lrs-fupan
 ```
 
 安装完成后，重新启动 Codex 以加载 Skill。
@@ -70,15 +82,21 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ```text
 /lrskill:lrs
 /lrskill:lrs-zhenduan
+/lrskill:lrs-youxianji
+/lrskill:lrs-jihua
+/lrskill:lrs-fupan
 ```
 
 ### Hermes Agent
 
-将两个完整 Skill 目录复制到 Hermes 用户技能目录：
+将五个完整 Skill 目录复制到 Hermes 用户技能目录：
 
 ```text
 ~/.hermes/skills/lrs/
 ~/.hermes/skills/lrs-zhenduan/
+~/.hermes/skills/lrs-youxianji/
+~/.hermes/skills/lrs-jihua/
+~/.hermes/skills/lrs-fupan/
 ```
 
 重新开始会话后，可以使用：
@@ -86,22 +104,28 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ```text
 /lrs
 /lrs-zhenduan
+/lrs-youxianji
+/lrs-jihua
+/lrs-fupan
 ```
 
 ### 豆包 Mac App / Trae Solo / 通用 Agents
 
-将两个完整 Skill 目录复制或链接到：
+将五个完整 Skill 目录复制或链接到：
 
 ```text
 ~/.agents/skills/lrs/
 ~/.agents/skills/lrs-zhenduan/
+~/.agents/skills/lrs-youxianji/
+~/.agents/skills/lrs-jihua/
+~/.agents/skills/lrs-fupan/
 ```
 
 不同客户端对通用 Agent Skills 的发现能力可能不同。安装后需要分别测试自然语言触发和显式 Skill 名称触发。
 
 ### Grok TUI
 
-Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向本机真源的绝对路径。不要直接复制一个包含他人绝对路径的桥接。按照 [`adapters/grok/bridge-template.md`](adapters/grok/bridge-template.md) 在本机生成 `lrs` 和 `lrs-zhenduan` 两个桥接。
+Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向本机真源的绝对路径。不要直接复制一个包含他人绝对路径的桥接。按照 [`adapters/grok/bridge-template.md`](adapters/grok/bridge-template.md) 为五个 Skill 分别生成桥接。
 
 ## 使用示例
 
@@ -110,7 +134,19 @@ Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向
 ```
 
 ```text
-使用 lrs-zhenduan，帮我完成十二项电商团队诊断；全部完成后再制定综合7/30/90天行动计划，并导出HTML报告。
+使用 lrs-zhenduan，帮我完成十二项电商团队诊断，更新经营档案并导出HTML诊断报告。
+```
+
+```text
+使用 lrs-youxianji 读取经营档案，合并重复问题并形成综合优先级，等我确认后再写回档案。
+```
+
+```text
+使用 lrs-jihua，根据已确认的综合优先级生成7/30/90天经营计划，并导出HTML。
+```
+
+```text
+使用 lrs-fupan，根据计划和本周实际结果完成周复盘，并回填经营档案。
 ```
 
 也可以直接描述问题：
@@ -125,6 +161,7 @@ Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向
 - 不照搬其他公司的组织架构和打法。
 - 区分已确认事实、初步判断和待补充信息。
 - 优先处理现金流、交易交付和跨岗位阻断问题。
+- 单项或组合诊断只形成局部排序；全局7/30/90天计划必须建立在十二项完整诊断和已确认综合优先级之上。
 - AI 用于解决重复性工作，不替代岗位、流程和管理。
 
 ## 仓库结构
@@ -138,7 +175,10 @@ lrskill/
 │   └── grok/bridge-template.md
 ├── skills/
 │   ├── lrs/
-│   └── lrs-zhenduan/
+│   ├── lrs-zhenduan/
+│   ├── lrs-youxianji/
+│   ├── lrs-jihua/
+│   └── lrs-fupan/
 ├── SOURCE_OF_TRUTH.md
 ├── README.md
 └── CHANGELOG.md
@@ -150,7 +190,7 @@ lrskill/
 
 ## 更新计划
 
-后续将根据实际使用持续增加预算、团队、增长、AI 提效和复盘等子技能。只有完成并通过校验的子技能，才会加入主入口。
+后续将根据实际使用持续增加预算、团队、增长、AI 提效和报告等子技能。只有完成并通过校验的子技能，才会加入主入口。
 
 ## 版权说明
 

@@ -6,8 +6,11 @@
 
 - `skills/lrs/`
 - `skills/lrs-zhenduan/`
+- `skills/lrs-youxianji/`
+- `skills/lrs-jihua/`
+- `skills/lrs-fupan/`
 
-任何长期内容修改都必须先进入这两个目录，再发布新版本。
+任何长期内容修改都必须先进入这些目录，再发布新版本。
 
 ## 平台入口
 
@@ -27,8 +30,7 @@
 
 1. 修改 `skills/` 真源。
 2. 更新 `CHANGELOG.md` 和插件版本。
-3. 校验两个 Skill、Claude 插件清单和 marketplace。
+3. 校验全部可用 Skill、共享经营档案模板、Claude 插件清单和 marketplace。
 4. 提交并推送 GitHub。
 5. 创建对应版本标签和 Release。
 6. 各宿主重新拉取真源或刷新桥接。
-

@@ -1,4 +1,4 @@
 interface:
-  display_name: "ÀîÈ»µçÉÌ²ÙÅÌ¹¤¾ßÏä"
-  short_description: "ÃæÏò¹úÄÚµçÉÌÀÏ°åºÍ¸ºÔğÈËµÄ¾­ÓªÕï¶Ï¡¢ÍÅ¶ÓÉè¼ÆÓëĞĞ¶¯¹¤¾ßÏä"
-  default_prompt: "Use $lrs to choose the right e-commerce diagnosis workflow."
+  display_name: "æç„¶ç”µå•†æ“ç›˜å·¥å…·ç®±"
+  short_description: "è¯†åˆ«ç”µå•†ç»è¥æ‰€å¤„é˜¶æ®µï¼Œå¹¶è·¯ç”±åˆ°è¯Šæ–­ã€æ’åºã€è®¡åˆ’æˆ–å¤ç›˜"
+  default_prompt: "ä½¿ç”¨ $lrs åˆ¤æ–­æˆ‘å½“å‰åº”è¿›å…¥è¯Šæ–­ã€ä¼˜å…ˆçº§ã€7/30/90å¤©è®¡åˆ’è¿˜æ˜¯ç»è¥å¤ç›˜ã€‚"
