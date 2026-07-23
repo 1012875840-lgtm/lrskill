@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音图文发布"
+  short_description: "使用 Hermes 安全预演并发布抖音多图图文内容"
+  default_prompt: "Use $douyin-imagetext-publisher to validate and preview a Douyin image-text post before publishing."

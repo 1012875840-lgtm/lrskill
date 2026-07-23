@@ -1,9 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "lrskill",
-  "displayName": "李然电商操盘工具箱",
-  "version": "0.2.0",
-  "description": "面向国内电商老板、操盘手和运营负责人的诊断、优先级、计划与复盘 Agent Skills。",
+  "displayName": "李然 Agent Skills 工具箱",
+  "version": "0.3.0",
+  "description": "李然 Agent Skills 工具箱，包含电商经营方法与抖音图文发布自动化。",
   "author": {
     "name": "李然",
     "email": "1012875840@qq.com",
@@ -11,6 +11,6 @@
   },
   "homepage": "https://github.com/liranlab/lrskill",
   "repository": "https://github.com/liranlab/lrskill",
-  "keywords": ["ecommerce", "team-diagnosis", "prioritization", "planning", "review", "china-ecommerce"],
+  "keywords": ["ecommerce", "team-diagnosis", "planning", "review", "douyin", "publishing", "automation"],
   "skills": "./skills/"
 }

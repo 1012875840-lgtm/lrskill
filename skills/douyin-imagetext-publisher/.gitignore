@@ -1,0 +1,4 @@
+scripts/publisher/node_modules/
+.playwright/
+*.hermes-douyin-browser.lock
+npm-debug.log*

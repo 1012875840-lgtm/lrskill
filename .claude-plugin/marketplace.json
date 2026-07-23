@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-marketplace.json",
   "name": "lrskill",
-  "description": "李然电商操盘工具箱 Claude Code 插件市场。",
+  "description": "李然 Agent Skills 工具箱，包含电商经营方法与内容发布自动化。",
   "owner": {
     "name": "李然",
     "email": "1012875840@qq.com"
@@ -10,9 +10,9 @@
     {
       "name": "lrskill",
       "source": "./",
-      "description": "面向国内电商老板、操盘手和运营负责人的诊断、优先级、计划与复盘 Agent Skills。",
+      "description": "包含电商经营诊断、优先级、计划、复盘与抖音图文发布自动化的 Agent Skills。",
       "category": "business",
-      "tags": ["ecommerce", "team", "diagnosis", "planning", "review", "china"]
+      "tags": ["ecommerce", "diagnosis", "planning", "review", "douyin", "publishing", "automation", "china"]
     }
   ]
 }

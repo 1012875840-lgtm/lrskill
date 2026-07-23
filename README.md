@@ -1,8 +1,8 @@
 # lrskill
 
-李然电商操盘工具箱，面向国内电商老板、操盘手和运营负责人。
+李然 Agent Skills 工具箱，目前包含电商经营方法论和抖音图文发布自动化。
 
-它不是一套可以直接照搬的团队配置模板，而是一组用于识别经营问题、梳理优先级并形成行动方案的 Agent Skills。
+其中的电商经营部分不是一套可以直接照搬的团队配置模板，而是一组用于识别经营问题、梳理优先级并形成行动方案的 Agent Skills；抖音发布 Skill 则是独立的 Windows 自动化工具。
 
 ## 当前包含
 
@@ -13,8 +13,9 @@
 | `lrs-youxianji` | 电商经营问题优先级 | 合并重复症状，形成局部或综合 P0/P1/P2 排序及暂时不做清单 |
 | `lrs-jihua` | 7/30/90天经营计划 | 将已确认的综合优先级转成责任到人、可验证的阶段计划 |
 | `lrs-fupan` | 电商经营复盘 | 完成周复盘、月复盘和专项复盘，并把结果回填经营档案 |
+| `douyin-imagetext-publisher` | 抖音图文发布 | 在 Windows 上校验、预演并安全发布抖音多图图文 |
 
-五个 Skill 通过 `经营档案.json` 交接：
+前五个电商经营 Skill 通过 `经营档案.json` 交接；`douyin-imagetext-publisher` 是独立发布工具，不参与经营档案链路：
 
 ```text
 lrs-zhenduan → lrs-youxianji → lrs-jihua → lrs-fupan
@@ -57,13 +58,13 @@ lrs-zhenduan → lrs-youxianji → lrs-jihua → lrs-fupan
 将下面这句话发给 Codex：
 
 ```text
-请从 https://github.com/liranlab/lrskill 安装 skills/lrs、skills/lrs-zhenduan、skills/lrs-youxianji、skills/lrs-jihua 和 skills/lrs-fupan。
+请从 https://github.com/liranlab/lrskill 安装 skills/lrs、skills/lrs-zhenduan、skills/lrs-youxianji、skills/lrs-jihua、skills/lrs-fupan 和 skills/douyin-imagetext-publisher。
 ```
 
 ### 使用 Codex Skill Installer
 
 ```powershell
-python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo liranlab/lrskill --path skills/lrs skills/lrs-zhenduan skills/lrs-youxianji skills/lrs-jihua skills/lrs-fupan
+python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-skill-from-github.py" --repo liranlab/lrskill --path skills/lrs skills/lrs-zhenduan skills/lrs-youxianji skills/lrs-jihua skills/lrs-fupan skills/douyin-imagetext-publisher
 ```
 
 安装完成后，重新启动 Codex 以加载 Skill。
@@ -85,11 +86,12 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 /lrskill:lrs-youxianji
 /lrskill:lrs-jihua
 /lrskill:lrs-fupan
+/lrskill:douyin-imagetext-publisher
 ```
 
 ### Hermes Agent
 
-将五个完整 Skill 目录复制到 Hermes 用户技能目录：
+将所需的完整 Skill 目录复制到 Hermes 用户技能目录。抖音发布 Skill 的路径为：
 
 ```text
 ~/.hermes/skills/lrs/
@@ -97,6 +99,7 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ~/.hermes/skills/lrs-youxianji/
 ~/.hermes/skills/lrs-jihua/
 ~/.hermes/skills/lrs-fupan/
+~/.hermes/skills/douyin-imagetext-publisher/
 ```
 
 重新开始会话后，可以使用：
@@ -107,11 +110,12 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 /lrs-youxianji
 /lrs-jihua
 /lrs-fupan
+/douyin-imagetext-publisher
 ```
 
 ### 豆包 Mac App / Trae Solo / 通用 Agents
 
-将五个完整 Skill 目录复制或链接到：
+将所需的完整 Skill 目录复制或链接到：
 
 ```text
 ~/.agents/skills/lrs/
@@ -119,13 +123,14 @@ python "$env:USERPROFILE\.codex\skills\.system\skill-installer\scripts\install-s
 ~/.agents/skills/lrs-youxianji/
 ~/.agents/skills/lrs-jihua/
 ~/.agents/skills/lrs-fupan/
+~/.agents/skills/douyin-imagetext-publisher/
 ```
 
 不同客户端对通用 Agent Skills 的发现能力可能不同。安装后需要分别测试自然语言触发和显式 Skill 名称触发。
 
 ### Grok TUI
 
-Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向本机真源的绝对路径。不要直接复制一个包含他人绝对路径的桥接。按照 [`adapters/grok/bridge-template.md`](adapters/grok/bridge-template.md) 为五个 Skill 分别生成桥接。
+Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向本机真源的绝对路径。不要直接复制一个包含他人绝对路径的桥接。按照 [`adapters/grok/bridge-template.md`](adapters/grok/bridge-template.md) 为需要使用的 Skill 分别生成桥接。
 
 ## 使用示例
 
@@ -155,6 +160,14 @@ Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向
 我刚接手一个电商团队，老板想同时做抖音、小红书和天猫，但预算有限、岗位混乱，我应该先做什么？
 ```
 
+抖音图文发布示例：
+
+```text
+使用 douyin-imagetext-publisher，把这些图片和文案填入抖音创作者中心，先预演不要发布。
+```
+
+预演确认无误后，再明确回复“确认发布”。该 Skill 仅支持 Windows，并要求本机安装 Chrome 或 Edge。
+
 ## 方法原则
 
 - 先诊断，再制定团队配置、预算、绩效和增长方案。
@@ -163,6 +176,7 @@ Grok 使用带 `user_invocable: true` 的薄桥接文件，并要求桥接指向
 - 优先处理现金流、交易交付和跨岗位阻断问题。
 - 单项或组合诊断只形成局部排序；全局7/30/90天计划必须建立在十二项完整诊断和已确认综合优先级之上。
 - AI 用于解决重复性工作，不替代岗位、流程和管理。
+- 抖音图文默认只预演；最终发布必须取得用户当次明确确认。
 
 ## 仓库结构
 
@@ -178,7 +192,8 @@ lrskill/
 │   ├── lrs-zhenduan/
 │   ├── lrs-youxianji/
 │   ├── lrs-jihua/
-│   └── lrs-fupan/
+│   ├── lrs-fupan/
+│   └── douyin-imagetext-publisher/
 ├── SOURCE_OF_TRUTH.md
 ├── README.md
 └── CHANGELOG.md

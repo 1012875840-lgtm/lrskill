@@ -1,0 +1,17 @@
+{
+  "name": "hermes-douyin-imagetext-publisher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hermes skill runtime for previewing and publishing Douyin image-text posts.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "auth": "node ./src/auth-douyin.mjs",
+    "imagetext:publish": "node ./src/publish-douyin-imagetext.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.61.1"
+  }
+}

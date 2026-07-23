@@ -9,6 +9,7 @@
 - `skills/lrs-youxianji/`
 - `skills/lrs-jihua/`
 - `skills/lrs-fupan/`
+- `skills/douyin-imagetext-publisher/`
 
 任何长期内容修改都必须先进入这些目录，再发布新版本。
 

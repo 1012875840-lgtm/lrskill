@@ -7,4 +7,7 @@ __pycache__/
 *.pyc
 *.tmp
 *.log
+**/node_modules/
+**/.playwright/
+*.hermes-douyin-browser.lock
 
